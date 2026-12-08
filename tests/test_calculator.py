@@ -18,6 +18,7 @@ class TestCalculator(unittest.TestCase):
         self.calc_page.open() # Открываем сайт по ссылке
 
     def tearDown(self):
+        
         test_name = self._testMethodName
         filepath = os.path.join("screenshots", f"{test_name}.png")
         self.driver.save_screenshot(filepath)
