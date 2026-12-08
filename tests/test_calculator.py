@@ -1,4 +1,6 @@
 import unittest
+import os
+import time
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 from pages.calculator_page import CalculatorPage
@@ -16,7 +18,9 @@ class TestCalculator(unittest.TestCase):
         self.calc_page.open() # Открываем сайт по ссылке
 
     def tearDown(self):
-        """Закрытие браузера ПОСЛЕ каждого теста."""
+        test_name = self._testMethodName
+        filepath = os.path.join("screenshots", f"{test_name}.png")
+        self.driver.save_screenshot(filepath)
         self.driver.quit()
 
     def test_addition(self):
