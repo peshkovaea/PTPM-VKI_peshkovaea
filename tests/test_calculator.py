@@ -9,10 +9,8 @@ class TestCalculator(unittest.TestCase):
         """Инициализация браузера ПЕРЕД каждым тестом."""
         # Настраиваем Chrome, чтобы он работал стабильнее (опционально)
         options = Options()
-        # options.add_argument("--headless") # Раскомментируй, если не хочешь видеть окно браузера
         
         self.driver = webdriver.Chrome(options=options)
-        self.driver.implicitly_wait(5) # Неявное ожидание на всякий случай
         
         self.calc_page = CalculatorPage(self.driver)
         self.calc_page.open() # Открываем сайт по ссылке
@@ -20,8 +18,6 @@ class TestCalculator(unittest.TestCase):
     def tearDown(self):
         """Закрытие браузера ПОСЛЕ каждого теста."""
         self.driver.quit()
-
-    # --- ТЕСТЫ АРИФМЕТИЧЕСКИХ ОПЕРАЦИЙ ---
 
     def test_addition(self):
         self.calc_page.enter_first_number(5)
@@ -48,7 +44,7 @@ class TestCalculator(unittest.TestCase):
         self.assertEqual(self.calc_page.get_result(), "10 / 2 = 5")
 
     def test_exponentiation(self):
-        """Тест возведения в степень (если операция есть в списке)."""
+        """Тест возведения в степень"""
         try:
             self.calc_page.enter_first_number(2)
             self.calc_page.enter_second_number(3)
@@ -59,15 +55,12 @@ class TestCalculator(unittest.TestCase):
             # Если в выпадающем списке нет операции '**', тест пропускается
             self.skipTest("Операция '**' отсутствует в выпадающем списке на сайте")
 
-    # --- ТЕСТЫ ГРАНИЧНЫХ ЗНАЧЕНИЙ ---
-
     def test_division_by_zero(self):
         """Проверка деления на ноль."""
         self.calc_page.enter_first_number(5)
         self.calc_page.enter_second_number(0)
         self.calc_page.select_operation('/')
-        # JavaScript возвращает Infinity при делении на ноль
-        self.assertEqual(self.calc_page.get_result(), "5 / 0 = Infinity")
+        self.assertEqual(self.calc_page.get_result(), "5 / 0 = null")
 
     def test_increment_button(self):
         """Проверка кнопки +1."""

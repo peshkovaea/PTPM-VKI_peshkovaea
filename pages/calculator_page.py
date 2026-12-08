@@ -4,7 +4,6 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
 class CalculatorPage:
-    """Page Object для сайта Simple Calculator (globalsqa)."""
 
     def __init__(self, driver):
         self.driver = driver
